@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ski Trip Budget Calculator</title>
+
+    <style>
+        body {
+            background-color: #F5F2E9;
+            font-family: Arial, sans-serif;
+            color: #203D35;
+            margin: 0;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 750px;
+            margin: auto;
+        }
+
+        .header {
+            background-color: #203D35;
+            color: white;
+            text-align: center;
+            padding: 30px;
+            border-radius: 16px;
+        }
+
+        h1 {
+            font-family: Georgia, serif;
+        }
+
+        .header p {
+            color: #E9C88D;
+        }
+
+        .calculator {
+            background-color: white;
+            padding: 30px;
+            margin-top: 25px;
+            border-radius: 16px;
+        }
+
+        .inputs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #B8C7B2;
+            border-radius: 8px;
+            font-size: 16px;
+            box-sizing: border-box;
+        }
+
+        button {
+            width: 100%;
+            background-color: #203D35;
+            color: white;
+            border: none;
+            padding: 15px;
+            font-size: 17px;
+            border-radius: 8px;
+            margin-top: 25px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #B16C43;
+        }
+
+        .results {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 25px;
+            text-align: center;
+        }
+
+        .total {
+            background-color: #E2E9DB;
+            padding: 20px;
+            border-radius: 12px;
+        }
+
+        .individual {
+            background-color: #F2DFCD;
+            padding: 20px;
+            border-radius: 12px;
+        }
+
+        .amount {
+            font-size: 32px;
+            font-weight: bold;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        a {
+            color: #203D35;
+            font-weight: bold;
+        }
+
+        @media (max-width: 600px) {
+            .inputs, .results {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h1>Ski Trip Budget Calculator</h1>
+        <p>Plan your next mountain adventure</p>
+    </div>
+
+    <div class="calculator">
+
+        <form id="budgetForm">
+            <div class="inputs">
+
+                <div>
+                    <label for="people">Number of Skiers</label>
+                    <input type="number" id="people" value="4" min="1" required>
+                </div>
+
+                <div>
+                    <label for="days">Ski Days</label>
+                    <input type="number" id="days" value="2" min="1" required>
+                </div>
+
+                <div>
+                    <label for="ticket">Daily Lift Ticket ($/person)</label>
+                    <input type="number" id="ticket" value="100" min="0" step="0.01" required>
+                </div>
+
+                <div>
+                    <label for="rental">Daily Equipment Rental ($/person)</label>
+                    <input type="number" id="rental" value="35" min="0" step="0.01" required>
+                </div>
+
+                <div>
+                    <label for="hotel">Total Accommodation ($)</label>
+                    <input type="number" id="hotel" value="300" min="0" step="0.01" required>
+                </div>
+
+                <div>
+                    <label for="food">Daily Food ($/person)</label>
+                    <input type="number" id="food" value="30" min="0" step="0.01" required>
+                </div>
+
+                <div>
+                    <label for="transport">Total Transportation ($)</label>
+                    <input type="number" id="transport" value="50" min="0" step="0.01" required>
+                </div>
+
+                <div>
+                    <label for="extra">Other Group Expenses ($)</label>
+                    <input type="number" id="extra" value="0" min="0" step="0.01" required>
+                </div>
+
+            </div>
+
+            <button type="submit">Calculate My Budget</button>
+        </form>
+
+        <div class="results" aria-live="polite">
+
+            <div class="total">
+                <h2>Total Trip Cost</h2>
+                <p class="amount" id="totalCost">$0.00</p>
+            </div>
+
+            <div class="individual">
+                <h3>Cost per Person</h3>
+                <p class="amount" id="personCost">$0.00</p>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="footer">
+        <a href="scratch.html">Back to My Skiing Page</a>
+    </div>
+
+</div>
+
+<script>
+    function calculateBudget() {
+        const people = Number(document.getElementById("people").value);
+        const days = Number(document.getElementById("days").value);
+        const ticket = Number(document.getElementById("ticket").value);
+        const rental = Number(document.getElementById("rental").value);
+        const hotel = Number(document.getElementById("hotel").value);
+        const food = Number(document.getElementById("food").value);
+        const transport = Number(document.getElementById("transport").value);
+        const extra = Number(document.getElementById("extra").value);
+
+        const total = people * days * (ticket + rental + food)
+                      + hotel + transport + extra;
+
+        const perPerson = total / people;
+
+        document.getElementById("totalCost").textContent =
+            "$" + total.toFixed(2);
+
+        document.getElementById("personCost").textContent =
+            "$" + perPerson.toFixed(2);
+    }
+
+    document.getElementById("budgetForm").addEventListener("submit", function(event) {
+        event.preventDefault();
+        calculateBudget();
+    });
+
+    calculateBudget();
+</script>
+
+</body>
+</html>

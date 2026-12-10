@@ -1,0 +1,161 @@
+body {
+    background-color: #F5F2E9;
+    font-family: Arial, sans-serif;
+    color: #343D36;
+    max-width: 1100px;
+    margin: 30px auto;
+    padding: 20px;
+}
+
+h1 {
+    background-color: #203D35;
+    color: #FFFFFF;
+    font-family: Georgia, serif;
+    text-align: center;
+    font-size: 48px;
+    padding: 45px 20px;
+    border-radius: 16px;
+    letter-spacing: 2px;
+}
+
+h2 {
+    color: #203D35;
+    font-family: Georgia, serif;
+    font-size: 30px;
+    border-bottom: 3px solid #D8A15D;
+    padding-bottom: 12px;
+}
+
+p {
+    font-size: 17px;
+    line-height: 1.8;
+    color: #62675F;
+}
+
+img {
+    width: 280px;
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 30px auto;
+    border-radius: 18px;
+    border: 6px solid white;
+    box-shadow: 0 8px 20px #00000020;
+}
+
+ol {
+    padding-left: 35px;
+}
+
+ol > li {
+    background-color: #E2E9DB;
+    margin-bottom: 18px;
+    padding: 22px;
+    border-radius: 12px;
+    font-weight: bold;
+}
+
+ol > li:nth-child(2) {
+    background-color: #F2DFCD;
+}
+
+ol > li:nth-child(3) {
+    background-color: #F1E6C1;
+}
+
+ul li {
+    font-weight: normal;
+    line-height: 1.9;
+}
+
+a {
+    color: #FFFFFF;
+    background-color: #203D35;
+    padding: 12px 20px;
+    border-radius: 8px;
+    text-decoration: none;
+    display: inline-block;
+}
+
+a:hover {
+    background-color: #B16C43;
+}
+.header {
+    margin-bottom: 30px;
+}
+
+.introduction {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    background-color: white;
+    padding: 30px;
+    border-radius: 16px;
+}
+
+.introduction img {
+    margin: 0;
+}
+
+.intro-text {
+    flex: 1;
+}
+
+.guide {
+    margin: 40px 0;
+}
+
+.guide ol {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.footer {
+    background-color: #203D35;
+    text-align: center;
+    padding: 20px;
+    border-radius: 12px;
+}
+
+@media (max-width: 768px) {
+    .introduction {
+        flex-direction: column;
+    }
+
+    .guide ol {
+        grid-template-columns: 1fr;
+    }
+}
+.video-section {
+    background-color: white;
+    padding: 30px;
+    margin: 40px 0;
+    border-radius: 16px;
+    text-align: center;
+}
+
+.video-section iframe {
+    width: 100%;
+    max-width: 700px;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    border: none;
+    border-radius: 12px;
+}
+.app-section {
+    background-color: #E2E9DB;
+    padding: 35px;
+    margin: 40px 0;
+    border-radius: 16px;
+    text-align: center;
+}
+
+.app-section a {
+    background-color: #B16C43;
+    padding: 15px 25px;
+}
+
+.app-section a:hover {
+    background-color: #203D35;
+}
